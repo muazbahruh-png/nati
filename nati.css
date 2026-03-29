@@ -1,0 +1,49 @@
+/* Custom styles for that "Premium" feel */
+.task-card { 
+    transition: transform 0.2s ease, box-shadow 0.2s ease; 
+    border: 1px solid #e2f0ed; 
+}
+
+.task-card:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); 
+    border-color: #3bf6da; 
+}
+
+.priority-pulse { 
+    width: 10px; 
+    height: 10px; 
+    border-radius: 50%; 
+}
+
+.high-priority { 
+    background-color: #ef4444; 
+    animation: pulse 2s infinite; 
+}
+
+/* Custom Animation for High Priority Tasks */
+@keyframes pulse { 
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } 
+}
+
+/* Bootstrap Overrides to match Tailwind design */
+.modal-content {
+    border: none !important;
+    overflow: hidden;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #3bf6c1 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+}
+#grid:empty::after {
+    content: "No active projects found. Click '+ New Project' to start.";
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: #94a3b8;
+    border: 2px dashed #e2e8f0;
+    border-radius: 2rem;
+}
